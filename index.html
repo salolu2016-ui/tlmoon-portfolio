@@ -1,458 +1,206 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TL Moon | Technology Solutions Consulting</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-color: #05070a;
-            --card-bg: #0d1117;
-            --accent-purple: #bf5af2;
-            --accent-blue: #0a84ff;
-            --text-main: #f5f5f7;
-            --text-dim: #a1a1a6;
-            --glow: rgba(191, 90, 242, 0.4);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
-
-        /* --- NAVEGACIÓN --- */
-        nav { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 8%; position: absolute; width: 100%; top: 0; z-index: 1000; }
-        .logo-nav { font-weight: 700; font-size: 1.5rem; color: var(--accent-blue); text-decoration: none; letter-spacing: 0.5px; }
-        .nav-links a { color: var(--text-main); text-decoration: none; margin-left: 2.5rem; font-size: 0.95rem; transition: opacity 0.3s; }
-        .nav-links a:hover { opacity: 0.7; }
-
-        /* --- HERO SECTION --- */
-        header { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 10%; background: radial-gradient(circle at 50% 40%, rgba(191, 90, 242, 0.12) 0%, transparent 60%); }
-        .hero-logo-container { width: 180px; height: 180px; margin-bottom: 2.5rem; display: flex; align-items: center; justify-content: center; }
-        .hero-logo-container img { width: 100%; height: 100%; object-fit: contain; border-radius: 24px; box-shadow: 0 0 50px var(--glow); }
-        .hero-title { font-size: clamp(2.5rem, 6vw, 4.2rem); font-weight: 800; margin-bottom: 0.5rem; letter-spacing: -1px; color: white; line-height: 1.1; }
-        .hero-title span { display: block; background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero-subtitle { font-size: clamp(1rem, 2vw, 1.3rem); color: var(--text-dim); max-width: 700px; margin-bottom: 3.5rem; font-weight: 300; }
-        .btn-hero { background: linear-gradient(90deg, #bf5af2 0%, #0a84ff 100%); color: white; padding: 1.2rem 3rem; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 1.1rem; transition: transform 0.3s, box-shadow 0.3s; }
-        .btn-hero:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(10, 132, 255, 0.4); }
-
-        /* --- ABOUT SECTION MEJORADA --- */
-        section { padding: 8rem 10%; }
-        .about-container { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
-        .project-tag { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-purple); margin-bottom: 1rem; display: block; font-weight: 600; }
-        .about-text h3 { font-size: 2.5rem; margin-bottom: 1.5rem; color: white; }
-        .about-text p { margin-bottom: 1.5rem; color: var(--text-dim); font-size: 1.1rem; }
-
-        .about-visual {
-            perspective: 1000px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 1.5rem;
-        }
-        
-        .about-tech-image {
-            width: 80%;
-            max-width: 430px;
-            border-radius: 28px;
-            object-fit: cover;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.45), 0 0 35px rgba(191, 90, 242, 0.18);
-        }
-        
-        .visual-card {
-            width: 80%;
-            max-width: 430px;
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(191, 90, 242, 0.2);
-            min-height: 150px;
-            border-radius: 28px;
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            padding: 1.6rem;
-            transition: all 0.4s ease;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-        
-        .visual-card:hover {
-            transform: translateY(-6px);
-            border-color: var(--accent-purple);
-            box-shadow: 0 30px 60px rgba(191, 90, 242, 0.15);
-        }
-        
-        .visual-icon {
-            font-size: 3rem;
-            line-height: 1;
-            filter: drop-shadow(0 0 15px var(--accent-purple));
-        }
-        
-        .visual-card h4 {
-            color: white;
-            font-size: 1.15rem;
-            margin-bottom: 0.4rem;
-        }
-        
-        .visual-card p {
-            color: var(--text-dim);
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        /* --- SERVICES --- */
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
-        .service-card { background: var(--card-bg); padding: 2.5rem; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.05); transition: 0.3s; }
-        .service-card:hover { border-color: var(--accent-purple); }
-        .service-card h3 { margin-bottom: 1rem; color: var(--accent-blue); }
-        .service-card ul { list-style: none; color: var(--text-dim); }
-        .service-card ul li::before { content: "•"; color: var(--accent-purple); display: inline-block; width: 1em; margin-left: -1em; }
-        .service-card{
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            gap:2rem;
-            }
-
-        .service-content{
-            flex:1;
-            text-align:left;
-            }
-        
-        .service-image{
-            width:170px;
-            flex-shrink:0;
-            display:flex;
-            justify-content:center;
-            }
-        
-        .service-image img{
-            width:160px;
-            transition:.35s;
-            }
-        
-        .service-image img:hover{
-            transform:scale(1.08) rotate(-3deg);
-            }
-
-        
-        /* --- PORTFOLIO --- */
-        .portfolio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-        .project-card { background: linear-gradient(180deg, #161b22 0%, #0d1117 100%); padding: 3rem; border-radius: 24px; border: 1px solid rgba(255, 255, 255, 0.03); }
-
-        /* --- CONTACT & FOOTER --- */
-        .contact-info { text-align: center; max-width: 600px; margin: 0 auto; }
-        .contact-info a { color: var(--accent-blue); text-decoration: none; font-size: 1.2rem; font-weight: 600; }
-
-        .contact-item{
-            display:flex;
-            justify-content:center;
-            align-items:center;
-            gap:12px;
-            margin:18px 0;
-        }
-        
-        .contact-item i{
-            font-size:1.4rem;
-            background:linear-gradient(135deg,#0a84ff,#bf5af2);
-            -webkit-background-clip:text;
-            -webkit-text-fill-color:transparent;
-            transition:.3s;
-        }
-        
-        .contact-item:hover i{
-            transform:scale(1.15);
-        }
-        
-        footer { padding: 4rem 10%; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.05); color: var(--text-dim); font-size: 0.9rem; margin-top: 4rem; }
-
-@media (max-width: 768px) {
-
-    .nav-links {
-        display: none;
-    }
-
-    .about-container,
-    .portfolio-grid {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 4rem 5%;
-    }
-
-    .service-card {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .service-content {
-    text-align: center;
-}
-
-    .service-image img {
-        width: 180px;
-    }
-
-}
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#19005d">
+<meta name="description" content="TL MOON: desarrollo web, análisis de requerimientos, calidad de software y soporte informático.">
+<title>TL MOON | Soluciones Tecnológicas</title>
+<link rel="preload" as="image" href="assets/hero-es.webp">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-    <nav>
-        <a href="#" class="logo-nav">TL MOON</a>
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About</a>
-            <a href="#services">Services</a>
-            <a href="#portfolio">Portfolio</a>
-            <a href="#downloads">Documents</a>
-            <a href="#contact">Contact</a>
-        </div>
-    </nav>
-
-    <header id="home">
-        <div class="hero-logo-container">
-            <img src="logo.jpg" alt="TL Moon Logo">
-        </div>
-        <h1 class="hero-title">
-            Technology Solutions 
-            <span>with Strategy & Precision</span>
-        </h1>
-        <p class="hero-subtitle">I help businesses turn complex technology into simple, practical solutions.</p>
-        <a href="#contact" class="btn-hero">Start your project</a>
-    </header>
-
-    <section id="about">
-        <div class="about-container">
-            <div class="about-text">
-                <span class="project-tag">Our Founder</span>
-                <h3>Diana Luna</h3>
-                <p>TL Moon was founded by Diana Luna, a Technology Solutions Consultant dedicated to bridging the gap between complex business needs and efficient digital tools.</p>
-                <p>With expertise spanning software requirements, quality assurance, web development, and IT support, Diana provides a holistic view of your technology landscape.</p>
-                <p style="color: white; font-weight: 700;">Personalized. Practical. Human.</p>
-            </div>
-        <div class="about-visual">
-            <img src="chica_test_program.png"
-                 alt="Testing and programming illustration"
-                 class="about-tech-image">
-        
-            <div class="visual-card">
-                <div class="visual-icon">✧</div>
-                <div>
-                    <h4>Strategic Technology Planning</h4>
-                    <p>Practical technology solutions aligned with real business goals.</p>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-    <section id="services" style="background-color: #080a0e;">
-        <h2 style="text-align: center; margin-bottom: 3rem;">Services</h2>
-        <div class="services-grid">
-           <div class="service-card">
-
-                <div class="service-content">
-            
-                    <h3>Assessment & Strategy</h3>
-            
-                    <ul>
-                        <li>Software requirements analysis</li>
-                        <li>UI/UX Design Strategy</li>
-                        <li>Technology roadmapping</li>
-                    </ul>
-            
-                </div>
-            
-                <div class="service-image">
-                    <img src="Sticker3_Assessment_Strategy.png"
-                         alt="Assessment & Strategy">
-                </div>
-            
-            </div>
-           <div class="service-card">
-
-            <div class="service-content">
-        
-                <h3>Web & App Solutions</h3>
-        
-                <ul>
-                    <li>Custom Web development</li>
-                    <li>Website administration</li>
-                    <li>Domain & Hosting setup</li>
-                </ul>
-        
-            </div>
-        
-            <div class="service-image">
-                <img src="Sticker2_Web_App_Solutions.png"
-                     alt="Web & App Solutions">
-            </div>
-        
-        </div>
-           <div class="service-card">
-
-    <div class="service-content">
-
-        <h3>Quality & Support</h3>
-
-        <ul>
-            <li>QA Testing</li>
-            <li>IT Support & Optimization</li>
-        </ul>
-
+<header class="site-header">
+  <nav class="nav-shell" aria-label="Navegación principal">
+    <a class="brand" href="#inicio" aria-label="TL MOON, inicio"><img src="assets/logo-tlmoon.webp" alt="TL MOON"></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="navLinks"><img src="assets/icons/menu.svg" alt=""></button>
+    <div class="nav-links" id="navLinks">
+      <a href="#inicio"><img src="assets/icons/home.svg" alt=""><span data-es="Inicio" data-en="Home">Inicio</span></a>
+      <a href="#cv"><img src="assets/icons/user.svg" alt=""><span data-es="Sobre mí" data-en="About me">Sobre mí</span></a>
+      <a href="#servicios"><img src="assets/icons/layers.svg" alt=""><span data-es="Servicios" data-en="Services">Servicios</span></a>
+      <a href="#proyectos"><img src="assets/icons/folder.svg" alt=""><span data-es="Mis Proyectos" data-en="My Projects">Mis Proyectos</span></a>
+      <a href="#cv"><img src="assets/icons/file.svg" alt=""><span>CV</span></a>
+      <a href="#contacto"><img src="assets/icons/mail.svg" alt=""><span data-es="Contáctame" data-en="Contact">Contáctame</span></a>
     </div>
-
-    <div class="service-image">
-        <img src="Sticker1_Quality_Support.jpeg"
-             alt="Quality & Support">
+    <div class="language-switch" aria-label="Seleccionar idioma">
+      <button class="language active" type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button class="language" type="button" data-lang="en" aria-pressed="false">EN</button>
     </div>
+  </nav>
+</header>
+<main id="inicio">
+  <section class="hero-area" aria-label="Presentación TL MOON">
+    <div class="hero-frame">
+      <img id="heroImage" src="assets/hero-es.webp" alt="TL MOON, soluciones tecnológicas para tus ideas">
+      <a class="hero-hotspot" href="#servicios" aria-label="Conoce mis servicios"></a>
+    </div>
+  </section>
 
+  <section class="section-shell services-section" id="servicios">
+    <div class="section-panel service-panel">
+      <div class="section-heading">
+        <span class="heading-flare" aria-hidden="true">✧</span>
+        <h1 data-es="Mis Servicios" data-en="My Services">Mis Servicios</h1>
+        <p data-es="Soluciones tecnológicas prácticas para pequeñas empresas y emprendimientos." data-en="Practical technology solutions for small businesses and ventures.">Soluciones tecnológicas prácticas para pequeñas empresas y emprendimientos.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card">
+          <div class="service-visual"><img src="assets/service-web.webp" alt="Pingüino creativo de diseño y desarrollo web"></div>
+          <h2 data-es="Diseño y desarrollo web y de Apps" data-en="Web and App Design & Development">Diseño y desarrollo web y de Apps</h2>
+          <p data-es="Sitios web y aplicaciones móviles para pequeñas empresas y emprendimientos, con una experiencia clara y adaptable." data-en="Websites and mobile apps for small businesses and ventures, with a clear and adaptable experience.">Sitios web y aplicaciones móviles para pequeñas empresas y emprendimientos, con una experiencia clara y adaptable.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-visual"><img src="assets/service-qa.webp" alt="Pingüino de análisis y calidad de software"></div>
+          <h2 data-es="Análisis de requerimientos y calidad de software" data-en="Requirements Analysis & Software Quality">Análisis de requerimientos y calidad de software</h2>
+          <p data-es="Análisis funcional, diseño de casos de prueba y validación de aplicaciones para mejorar su calidad." data-en="Functional analysis, test case design and application validation to improve software quality.">Análisis funcional, diseño de casos de prueba y validación de aplicaciones para mejorar su calidad.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-visual"><img src="assets/service-support.webp" alt="Pingüino de asistencia técnica y soporte informático"></div>
+          <h2 data-es="Asistencia técnica y soporte informático" data-en="Technical Assistance & IT Support">Asistencia técnica y soporte informático</h2>
+          <p data-es="Ayuda con equipos, programas, configuración y resolución de incidencias informáticas cotidianas." data-en="Help with devices, software, configuration and everyday IT issues.">Ayuda con equipos, programas, configuración y resolución de incidencias informáticas cotidianas.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell project-section" id="proyectos" aria-label="Proyectos profesionales y universitarios">
+    <div class="project-grid">
+      <article class="project-feature">
+        <img class="project-art laptop-art" src="assets/project-laptop.webp" alt="Ilustración violeta de laptop">
+        <div class="project-copy">
+          <h2 data-es="Mis Proyectos" data-en="My Projects">Mis Proyectos</h2>
+          <p data-es="Conoce algunos proyectos web desarrollados para clientes y organizaciones." data-en="Explore selected websites developed for clients and organizations.">Conoce algunos proyectos web desarrollados para clientes y organizaciones.</p>
+          <button class="gradient-button" type="button" data-open="clients"><span data-es="Ver Proyectos" data-en="View Projects">Ver Proyectos</span><span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+      <article class="project-feature university-feature">
+        <div class="uni-art-stack">
+          <img class="cap-art" src="assets/university-cap.webp" alt="Birrete universitario violeta">
+          <img class="map-art" src="assets/university-map-phone.webp" alt="Mapa y teléfono móvil">
+        </div>
+        <div class="project-copy">
+          <h2 data-es="Proyectos Universitarios" data-en="University Projects">Proyectos Universitarios</h2>
+          <p data-es="Aplicaciones móviles y proyectos académicos desarrollados durante mi formación." data-en="Mobile applications and academic projects developed during my training.">Aplicaciones móviles y proyectos académicos desarrollados durante mi formación.</p>
+          <button class="gradient-button" type="button" data-open="university"><span data-es="Explorar proyectos" data-en="Explore projects">Explorar proyectos</span><span aria-hidden="true">→</span></button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-shell cv-section" id="cv">
+    <div class="section-panel cv-panel">
+      <div class="cv-column cv-left">
+        <span class="eyebrow" data-es="DOCUMENTOS PROFESIONALES" data-en="PROFESSIONAL DOCUMENTS">DOCUMENTOS PROFESIONALES</span>
+        <div class="cv-main-row">
+          <div class="cv-copy">
+            <h2 class="icon-heading"><img src="assets/cv-document-icon.webp" alt=""><span data-es="Mi CV" data-en="My Resume">Mi CV</span></h2>
+            <p data-es="Consulta y descarga mi hoja de vida en el idioma que prefieras." data-en="View and download my résumé in your preferred language.">Consulta y descarga mi hoja de vida en el idioma que prefieras.</p>
+            <div class="download-list">
+              <a class="download-link download-es" href="CV_Diana_Luna_ES.pdf" download><span data-es="Descargar CV (Español)" data-en="Download Resume (Spanish)">Descargar CV (Español)</span><span class="download-mark" aria-hidden="true">↓</span></a>
+              <a class="download-link download-en" href="CV_Diana_Luna_EN.pdf" download><span data-es="Descargar CV (Inglés)" data-en="Download Resume (English)">Descargar CV (Inglés)</span><span class="download-mark" aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+          <img class="cv-art" src="assets/cv-documents.webp" alt="Dos documentos CV, español e inglés">
+        </div>
+      </div>
+      <div class="cv-column about-column">
+        <span class="eyebrow" data-es="CONOCE MI TRAYECTORIA" data-en="GET TO KNOW MY JOURNEY">CONOCE MI TRAYECTORIA</span>
+        <h2 class="icon-heading"><img class="about-icon" src="assets/icons/user.svg" alt=""><span data-es="Sobre mí" data-en="About me">Sobre mí</span></h2>
+        <p data-es="Tecnóloga en Informática Empresarial, con experiencia en aseguramiento de calidad de software, análisis de requerimientos, desarrollo web y soporte informático. Enfocada en comprender las necesidades de cada proyecto y aportar soluciones digitales funcionales, prácticas y de calidad." data-en="Business IT Technologist with experience in software quality assurance, requirements analysis, web development and IT support. Focused on understanding each project's needs and delivering functional, practical and quality digital solutions.">Tecnóloga en Informática Empresarial, con experiencia en aseguramiento de calidad de software, análisis de requerimientos, desarrollo web y soporte informático. Enfocada en comprender las necesidades de cada proyecto y aportar soluciones digitales funcionales, prácticas y de calidad.</p>
+        <button class="gradient-button about-button" type="button" data-open="profile"><span data-es="Conóceme" data-en="Get to know me">Conóceme</span><span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-shell contact-section" id="contacto">
+    <div class="section-panel contact-panel">
+      <div class="contact-visual contact-laptop"><img src="assets/contact-laptop.webp" alt="Laptop violeta con símbolo de código"></div>
+      <div class="contact-copy">
+        <h2><img src="assets/contact-envelope.webp" alt=""><span data-es="Contáctame" data-en="Contact me">Contáctame</span></h2>
+        <p data-es="¿Tienes un proyecto o necesitas apoyo tecnológico? ¡Hablemos!" data-en="Do you have a project or need technology support? Let's talk!">¿Tienes un proyecto o necesitas apoyo tecnológico? ¡Hablemos!</p>
+        <div class="contact-actions">
+          <a class="contact-button whatsapp-button" href="https://wa.me/593995651534" target="_blank" rel="noopener noreferrer">
+            <img src="assets/icons/whatsapp.svg" alt=""><span data-es="Escríbeme por WhatsApp" data-en="Message me on WhatsApp">Escríbeme por WhatsApp</span><img class="external-icon" src="assets/icons/external.svg" alt="">
+          </a>
+          <a class="contact-button email-button" href="mailto:salolu2016@gmail.com">
+            <img src="assets/icons/mail.svg" alt=""><span data-es="Envíame un email" data-en="Send me an email">Envíame un email</span><img class="external-icon" src="assets/icons/external.svg" alt="">
+          </a>
+        </div>
+      </div>
+      <div class="contact-visual contact-plant"><img src="assets/contact-plant-mug.webp" alt="Planta y taza con el logotipo TL MOON"></div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="footer-wave" aria-hidden="true"></div>
+  <div class="footer-inner">
+    <p>© 2027 TL MOON · <span data-es="Soluciones Tecnológicas" data-en="Technology Solutions">Soluciones Tecnológicas</span></p>
+    <div class="footer-tech"><span data-es="Tecnologías que utilizo:" data-en="Technologies I use:">Tecnologías que utilizo:</span><img src="assets/footer-tech-icons.webp" alt="HTML5, CSS3, JavaScript, base de datos, GitHub y Jira"></div>
+  </div>
+</footer>
+
+<!-- Modal de proyectos de clientes -->
+<div class="modal" id="clientsModal" aria-hidden="true">
+  <div class="modal-card client-modal" role="dialog" aria-modal="true" aria-labelledby="clientsTitle">
+    <button class="modal-close" type="button" aria-label="Cerrar ventana">×</button>
+    <h2 id="clientsTitle" data-es="Proyectos de clientes" data-en="Client projects">Proyectos de clientes</h2>
+    <p class="modal-intro" data-es="Conoce algunos sitios web desarrollados y visita las páginas de cada organización." data-en="Explore selected websites and visit each organization’s website.">Conoce algunos sitios web desarrollados y visita las páginas de cada organización.</p>
+    <div class="client-grid">
+      <a class="client-card" href="https://www.sashomeremodeling.com/" target="_blank" rel="noopener noreferrer"><img src="assets/logo-sas.webp" alt="SAS Home Remodeling Services"><h3>SAS Home Remodeling Services</h3><p data-es="Diseño y desarrollo web para una empresa de remodelación en Florida." data-en="Website design and development for a remodeling company in Florida.">Diseño y desarrollo web para una empresa de remodelación en Florida.</p><span data-es="Visitar sitio web →" data-en="Visit website →">Visitar sitio web →</span></a>
+      <a class="client-card" href="https://www.seedsofloveus.com/" target="_blank" rel="noopener noreferrer"><img src="assets/logo-seeds.webp" alt="Seeds of Love Foundation"><h3>Seeds of Love Foundation</h3><p data-es="Sitio web bilingüe para una organización sin fines de lucro." data-en="Bilingual website for a nonprofit organization.">Sitio web bilingüe para una organización sin fines de lucro.</p><span data-es="Visitar sitio web →" data-en="Visit website →">Visitar sitio web →</span></a>
+    </div>
+  </div>
 </div>
+
+<!-- Modal universidad: composición completa aprobada + zonas interactivas reales -->
+<div class="modal prototype-modal" id="universityModal" aria-hidden="true">
+  <div class="prototype-card" role="dialog" aria-modal="true" aria-label="Proyectos universitarios">
+    <button class="modal-close fixed-close" type="button" aria-label="Cerrar ventana">×</button>
+    <button class="zoom-toggle" type="button" data-target="universityImageWrap" aria-pressed="false">＋ <span data-es="Ampliar" data-en="Zoom in">Ampliar</span></button>
+    <div class="prototype-scroll" id="universityImageWrap">
+      <div class="prototype-image-wrap university-image-wrap">
+        <img id="universityImage" src="assets/modal-projects-es.webp" alt="Prototipo completo de Proyectos Universitarios">
+        <div class="hotspots" aria-label="Enlaces interactivos de los proyectos">
+          <a class="hotspot demo-zone" style="--x:3.2%;--w:16.8%" href="https://youtube.com/shorts/kzt0diyLycA?feature=share" target="_blank" rel="noopener" aria-label="Ver demostración de NetRoutes"></a>
+          <a class="hotspot demo-zone" style="--x:23.1%;--w:16.8%" href="https://youtube.com/shorts/5tm2SHMd84c?feature=share" target="_blank" rel="noopener" aria-label="Ver demostración de AtidHires"></a>
+          <a class="hotspot demo-zone" style="--x:43.1%;--w:16.8%" href="https://www.youtube.com/shorts/eahMLyWeUrs" target="_blank" rel="noopener" aria-label="Ver demostración de Studentiali"></a>
+          <a class="hotspot demo-zone" style="--x:62.1%;--w:16.8%" href="https://youtube.com/shorts/oaTvt2pWKu8?feature=share" target="_blank" rel="noopener" aria-label="Ver demostración de FullPie"></a>
+          <a class="hotspot demo-zone" style="--x:81.5%;--w:16.8%" href="https://youtube.com/shorts/FGfBt2fP94M?feature=share" target="_blank" rel="noopener" aria-label="Ver demostración de Barco Velero Hotel"></a>
+          <button class="hotspot detail-zone" style="--x:3.2%;--w:16.8%" data-detail="netroutes" type="button" aria-label="Ver detalles de NetRoutes"></button>
+          <button class="hotspot detail-zone" style="--x:23.1%;--w:16.8%" data-detail="atidhire" type="button" aria-label="Ver detalles de AtidHires"></button>
+          <button class="hotspot detail-zone" style="--x:43.1%;--w:16.8%" data-detail="studentiali" type="button" aria-label="Ver detalles de Studentiali"></button>
+          <button class="hotspot detail-zone" style="--x:62.1%;--w:16.8%" data-detail="fullpie" type="button" aria-label="Ver detalles de FullPie"></button>
+          <button class="hotspot detail-zone" style="--x:81.5%;--w:16.8%" data-detail="barco" type="button" aria-label="Ver detalles de Barco Velero Hotel"></button>
         </div>
-    </section>
-
-    <section id="portfolio">
-        <h2 style="text-align: center; margin-bottom: 3rem;">Selected Projects</h2>
-        <div class="portfolio-grid">
-            <div class="project-card">
-    <span class="project-tag">Full Development • USA</span>
-
-    <h3>SAS Home Remodeling</h3>
-
-    <p style="color: var(--text-dim); margin-bottom:20px;">
-        Corporate website designed and developed for a home remodeling company in Florida, including branding, service pages, responsive design and content organization.
-    </p>
-
-    <a href="https://www.sashomeremodeling.com/ourservicessashr/"
-       target="_blank"
-       style="color:#0a84ff;font-weight:600;text-decoration:none;">
-       Visit Website ↗
-    </a>
+      </div>
+    </div>
+    <p class="prototype-help" data-es="Los botones de la imagen son interactivos. En pantallas pequeñas, usa Ampliar para leer y seleccionar con facilidad." data-en="The buttons in the image are interactive. On small screens, use Zoom in to read and select them more easily.">Los botones de la imagen son interactivos. En pantallas pequeñas, usa Ampliar para leer y seleccionar con facilidad.</p>
+  </div>
 </div>
 
-<div class="project-card">
-    <span class="project-tag">Non-Profit • USA</span>
-
-    <h3>Seeds of Love Foundation</h3>
-
-    <p style="color: var(--text-dim); margin-bottom:20px;">
-        Website for an international nonprofit organization focused on humanitarian projects, donations and community outreach, including bilingual content and fundraising sections.
-    </p>
-
-    <a href="https://www.seedsofloveus.com/"
-       target="_blank"
-       style="color:#0a84ff;font-weight:600;text-decoration:none;">
-       Visit Website ↗
-    </a>
+<!-- Modal Conóceme: usa la imagen completa del prototipo aprobado -->
+<div class="modal prototype-modal" id="profileModal" aria-hidden="true">
+  <div class="prototype-card profile-prototype-card" role="dialog" aria-modal="true" aria-label="Conóceme">
+    <button class="modal-close fixed-close" type="button" aria-label="Cerrar ventana">×</button>
+    <button class="zoom-toggle" type="button" data-target="profileImageWrap" aria-pressed="false">＋ <span data-es="Ampliar" data-en="Zoom in">Ampliar</span></button>
+    <div class="prototype-scroll profile-scroll" id="profileImageWrap">
+      <img id="profileImage" class="profile-prototype-image" src="assets/modal-profile-es.webp" alt="Perfil profesional de Diana Luna, TL MOON">
+    </div>
+    <p class="prototype-help" data-es="Puedes ampliar la imagen para leer todos los detalles." data-en="You can zoom in to read all the details.">Puedes ampliar la imagen para leer todos los detalles.</p>
+  </div>
 </div>
-        </div>
-    </section>
 
-
-<section id="downloads" style="text-align: center; background: rgba(191, 90, 242, 0.05); border-top: 1px solid rgba(255, 255, 255, 0.05);">
-    <span class="project-tag">Resources</span>
-    <h2 style="margin-top: 1rem; margin-bottom: 1rem;">Professional Documents</h2>
-    <p style="color: var(--text-dim); max-width: 650px; margin: 0 auto 2rem;">
-        Download my professional portfolio and CV to learn more about my services, projects, experience and technical background.
-    </p>
-
-    <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-       <a href="Portfolio_Diana_Luna_EN.pdf" download class="btn-download">
-            <span class="icon">📄</span> Portfolio (EN)
-        </a>
-
-        <a href="Portfolio_Diana_Luna_ES.pdf" download class="btn-download">
-            <span class="icon">📄</span> Portfolio (ES)
-        </a>
-
-        <a href="Diana_Luna_Resume_EN.pdf" download class="btn-download btn-blue">
-            <span class="icon">👤</span> Resume (EN)
-        </a>
-
-        <a href="CV_Diana_Luna_ES.pdf" download class="btn-download btn-blue">
-            <span class="icon">👤</span> CV Spanish
-        </a>
-    </div>
-</section>
-
-      <section id="contact">
-        <h2 style="text-align: center; margin-bottom: 3rem;">Let's Connect</h2>
-<div class="contact-info">
-
-    <p style="margin-bottom: 1.5rem;">
-        Based in <strong>Quito, Ecuador</strong>. Serving clients locally and remotely.
-    </p>
-
-    <div class="contact-item">
-        <i class="fa-solid fa-envelope"></i>
-
-        <a href="mailto:salolu2016@gmail.com">
-            salolu2016@gmail.com
-        </a>
-    </div>
-
-    <div class="contact-item">
-        <i class="fa-brands fa-whatsapp"></i>
-
-        <a href="https://wa.me/593995651534" target="_blank">
-            +593 995651534
-        </a>
-    </div>
-
+<!-- Panel de detalles para las zonas interactivas de la imagen universitaria -->
+<div class="modal detail-modal" id="detailModal" aria-hidden="true">
+  <div class="modal-card detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <button class="modal-close" type="button" aria-label="Cerrar ventana">×</button>
+    <span class="eyebrow" data-es="PROYECTO ACADÉMICO" data-en="ACADEMIC PROJECT">PROYECTO ACADÉMICO</span>
+    <h2 id="detailTitle">NetRoutes</h2>
+    <p id="detailDescription"></p>
+    <p class="detail-tech" id="detailTech"></p>
+    <a id="detailDemo" class="gradient-button" href="#" target="_blank" rel="noopener"><span data-es="Ver demostración" data-en="Watch demo">Ver demostración</span><span>↗</span></a>
+  </div>
 </div>
-    </section>
-
-    <style>
-        .download-group {
-            background: rgba(255, 255, 255, 0.02);
-            padding: 2rem;
-            border-radius: 24px;
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            text-align: center;
-            flex: 1;
-            min-width: 280px;
-        }
-
-        .btn-download {
-            flex: 1;
-            background: rgba(191, 90, 242, 0.1);
-            border: 1px solid rgba(191, 90, 242, 0.3);
-            color: white;
-            padding: 0.8rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .btn-download:hover {
-            background: var(--accent-purple);
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(191, 90, 242, 0.3);
-        }
-
-        .btn-download.btn-blue {
-            background: rgba(10, 132, 255, 0.1);
-            border-color: rgba(10, 132, 255, 0.3);
-        }
-
-        .btn-download.btn-blue:hover {
-            background: var(--accent-blue);
-            box-shadow: 0 5px 15px rgba(10, 132, 255, 0.3);
-        }
-    </style>
-    
-    <footer>
-        <p>&copy; 2026 TL Moon - Technology Solutions Consulting. All rights reserved.</p>
-    </footer>
-
+<script src="script.js" defer></script>
 </body>
 </html>
